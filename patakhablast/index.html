@@ -27,9 +27,21 @@
   <h1>Patakha Blast</h1>
   <p>Light one cracker and blast the whole street! A one-tap chain-reaction puzzle with 200 levels and an endless mode.
      Zero smoke, zero pollution. Works offline, in English or Hindi.</p>
-  <a class="btn" href="https://play.google.com/store/apps/details?id=com.rashinova.patakablast">Get it on Google Play</a>
+  <a class="btn" id="get" href="https://play.google.com/store/apps/details?id=com.rashinova.patakablast">Get it on Google Play</a>
   <p><a href="privacy/">Privacy policy</a> · <a href="mailto:rashinovasupport@gmail.com">rashinovasupport@gmail.com</a></p>
   <p>By RashiNova, an independent game developer in India.</p>
 </main>
+<script>
+  // no tracking: on an Android phone this page goes straight on to the game's Play Store page (like /ludoyatra/);
+  // computers still see this page (it is also the home page of the Play Games sign-in screen)
+  var store = "https://play.google.com/store/apps/details?id=com.rashinova.patakablast";
+  if (/Android/i.test(navigator.userAgent)) {
+    // the Play Store app itself, or the web page if the Play Store app is missing
+    var app = "intent://details?id=com.rashinova.patakablast#Intent;scheme=market;package=com.android.vending;" +
+      "S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
+    document.getElementById("get").href = app;
+    location.replace(app);
+  }
+</script>
 </body>
 </html>
