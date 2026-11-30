@@ -35,12 +35,10 @@
   // no tracking: on an Android phone this page goes straight on to the game's Play Store page (like /ludoyatra/);
   // computers still see this page (it is also the home page of the Play Games sign-in screen)
   var store = "https://play.google.com/store/apps/details?id=com.rashinova.patakablast";
+  // plain Play address, not intent:// (Chrome asks "continue to an external app?" for an automatic intent:// jump);
+  // Android opens play.google.com links in the Play Store app by itself
   if (/Android/i.test(navigator.userAgent)) {
-    // the Play Store app itself, or the web page if the Play Store app is missing
-    var app = "intent://details?id=com.rashinova.patakablast#Intent;scheme=market;package=com.android.vending;" +
-      "S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
-    document.getElementById("get").href = app;
-    location.replace(app);
+    location.replace(store);
   }
 </script>
 </body>
