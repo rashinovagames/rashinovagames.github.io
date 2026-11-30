@@ -31,12 +31,10 @@
 <script>
   // no tracking: this page only sends the phone on to the game's Play Store page
   var store = "https://play.google.com/store/apps/details?id=com.rashinova.jhoothludo";
+  // plain Play address, not intent:// (Chrome asks "continue to an external app?" for an automatic intent:// jump);
+  // Android opens play.google.com links in the Play Store app by itself
   if (/Android/i.test(navigator.userAgent)) {
-    // the Play Store app itself (no web address shown), or the web page if the Play Store app is missing
-    var app = "intent://details?id=com.rashinova.jhoothludo#Intent;scheme=market;package=com.android.vending;" +
-      "S.browser_fallback_url=" + encodeURIComponent(store) + ";end";
-    document.getElementById("get").href = app;
-    location.replace(app);
+    location.replace(store);
   }
 </script>
 </body>
